@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WingIt | New Log</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_layover.css') }}">
+</head>
+<body class="dashboard-body">
+    <div class="form-wrapper">
+        <div class="glass-form-box">
+            <h2>SCHEDULE LAYOVER</h2>
+            <form action="{{ url_for('add_layover_page') }}" method="POST">
+                <div class="form-grid">
+                    <div class="input-group"><label>Crew ID</label><input type="number" name="crew_id" placeholder="1 for Yuvi, 2 for Juice" required></div>
+                    <div class="input-group"><label>Hotel ID</label><input type="number" name="hotel_id" placeholder="1 or 2" required></div>
+                    <div class="input-group"><label>Check In</label><input type="date" name="check_in" required></div>
+                    <div class="input-group"><label>Check Out</label><input type="date" name="check_out" required></div>
+                </div>
+                <button type="submit" class="action-btn">EXECUTE</button>
+                <a href="{{ url_for('dashboard') }}" class="cancel-link">Back</a>
+            </form>
+        </div>
+    </div>
+<script>
+    // 1. Target the Crew ID input field
+    const crewInput = document.querySelector('input[name="crew_id"]');
+    
+    // 2. Listen for when the Admin finishes typing the ID
+    crewInput.addEventListener('change', async () => {
+        const crewId = crewInput.value;
+        if (!crewId) return;
+
+        try {
+            // 3. Fetch the AI recommendation from our new backend route
+            const response = await fetch(`/api/recommend-hotel/${crewId}`);
+            const bestChoice = await response.json();
+
+            if (bestChoice.error) {
+                console.log("Crew ID not recognized");
+                return;
+            }
+
+            // 4. Create or update a glowing suggestion message
+            let suggestionBox = document.getElementById('ai-suggestion');
+            if (!suggestionBox) {
+                suggestionBox = document.createElement('div');
+                suggestionBox.id = 'ai-suggestion';
+                suggestionBox.style = "margin-top: 10px; color: #00ff88; font-size: 0.8rem; font-style: italic; text-align: left;";
+                crewInput.parentNode.appendChild(suggestionBox);
+            }
+
+            suggestionBox.innerHTML = `✨ AI Suggests: ${bestChoice.HotelName} (${bestChoice.Reason})`;
+            
+            // 5. AUTO-FILL the Hotel ID field for the Admin
+            document.querySelector('input[name="hotel_id"]').value = bestChoice.HotelID;
+            
+        } catch (error) {
+            console.error("AI Recommendation Engine Offline", error);
+        }
+    });
+</script>
+</body>
+</html>

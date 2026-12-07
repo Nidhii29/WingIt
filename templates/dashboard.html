@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WingIt | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="radar-container">
+        <div class="radar-plane p1"><i class="fa-solid fa-plane"></i></div>
+    </div>
+
+    <div class="hud-wrapper">
+        <nav class="glass-nav">
+            <div class="nav-brand">
+                <i class="fa-solid fa-satellite-dish"></i> WINGIT v1.0
+            </div>
+            
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-item active"><i class="fa-solid fa-gauge-high"></i> HUD</a>
+                
+                {% if role == 'Admin' %}
+                <a href="{{ url_for('add_layover_page') }}" class="nav-item"><i class="fa-solid fa-plus"></i> NEW LOG</a>
+                {% endif %}
+                
+                <a href="{{ url_for('logout') }}" class="nav-item" style="color: #ff4757; margin-top: 20px;">
+                    <i class="fa-solid fa-power-off"></i> LOGOUT
+                </a>
+            </div>
+
+            <div class="nav-footer">
+                <p>STATUS: ONLINE</p>
+                <p style="color: #00f2fe; font-size: 0.7rem; margin-top: 5px;">USER: {{ username | upper }}</p>
+            </div>
+        </nav>
+
+        <main class="monitor">
+            <header class="stats-header">
+                <div class="stat-box"><label>ACTIVE SESSIONS</label><div class="value" id="count">0</div></div>
+                <div class="stat-box"><label>RADAR STATUS</label><div class="value">ONLINE</div></div>
+            </header>
+
+            <section class="table-module">
+                <div class="module-header">
+                    <h3 style="font-size: 1rem; color: #00f2fe; margin-bottom: 15px;"><i class="fa-solid fa-list-check"></i> SCHEDULED LAYOVERS</h3>
+                </div>
+                <table class="radar-table">
+                    <thead>
+                        <tr>
+                            <th>CREW</th>
+                            <th>AIRLINE</th>
+                            <th>HOTEL</th> 
+                            <th>CITY</th>
+                            <th>ALLOWANCE</th> 
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="layover-list"></tbody>
+                </table>
+            </section>
+
+            <section class="table-module">
+                <div class="module-header">
+                    <h3 style="font-size: 1rem; color: #00ff88; margin-bottom: 15px;"><i class="fa-solid fa-satellite"></i> OPENSKY LIVE TRAFFIC (ASIA-PACIFIC)</h3>
+                </div>
+                <div class="scroll-box">
+                    <table class="radar-table">
+                        <thead>
+                            <tr>
+                                <th style="color: #00ff88;">CALLSIGN</th>
+                                <th style="color: #00ff88;">ORIGIN</th>
+                                <th style="color: #00ff88;">ALTITUDE</th>
+                                <th style="color: #00ff88;">SPEED</th>
+                            </tr>
+                        </thead>
+                        <tbody id="live-radar-list">
+                            <tr><td colspan="4" style="text-align: center; color: rgba(255,255,255,0.4);">Awaiting satellite link...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Fetches your local database data (Layovers)
+        async function fetchLayovers() {
+            try {
+                const response = await fetch('/api/layovers');
+                const data = await response.json();
+                const list = document.getElementById('layover-list');
+                document.getElementById('count').innerText = data.length;
+                
+                list.innerHTML = data.map(row => {
+                    const badgeClass = row.Status === 'Pending' ? 'pulse-yellow' : 'pulse-green';
+                    
+                    return `
+                    <tr>
+                        <td>${row.CrewName}</td>
+                        <td>${row.Airline}</td>
+                        <td style="color: rgba(255,255,255,0.7);">${row.HotelName}</td> 
+                        <td>${row.City}</td>
+                        <td style="color: #00ff88; font-weight: 600;">₹${row.TotalAllowance}</td> 
+                        <td><span class="${badgeClass}">${row.Status || 'Active'}</span></td>
+                    </tr>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error("Local DB fetch failed", error);
+            }
+        }
+
+        // Fetches the live flight data (Radar)
+        async function fetchLiveRadar() {
+            try {
+                const response = await fetch('/api/live-radar');
+                const data = await response.json();
+                const list = document.getElementById('live-radar-list');
+                
+                if (data.error) {
+                    list.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #ff4757;">Radar Signal Lost: ${data.error}</td></tr>`;
+                    return;
+                }
+
+                if (data.length === 0) {
+                     list.innerHTML = `<tr><td colspan="4" style="text-align: center; color: rgba(255,255,255,0.4);">No active flights in sector.</td></tr>`;
+                     return;
+                }
+
+                // FIXED: Now mapping flight data correctly
+                list.innerHTML = data.map(flight => `
+                    <tr>
+                        <td style="font-weight: 600;">${flight.callsign}</td>
+                        <td>${flight.country}</td>
+                        <td>${flight.altitude}</td>
+                        <td>${flight.velocity}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error("Radar sync failed", error);
+                document.getElementById('live-radar-list').innerHTML = `<tr><td colspan="4" style="text-align: center; color: #ff4757;">Radar Sync Failed</td></tr>`;
+            }
+        }
+
+        window.onload = () => {
+            fetchLayovers();
+            fetchLiveRadar();
+            // Refresh radar every 60 seconds to avoid API blocks
+            setInterval(fetchLiveRadar, 60000); 
+        };
+    </script>
+</body>
+</html>

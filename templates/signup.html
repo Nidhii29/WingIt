@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WingIt | Pilot Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-area">
+                <i class="fa-solid fa-user-plus brand-icon"></i>
+                <h1>Register</h1>
+                <p>Create your Pilot Credentials</p>
+            </div>
+
+            <form action="/signup" method="POST">
+                <div class="input-wrapper" style="margin-bottom: 15px;">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" name="username" placeholder="Choose ID (e.g. pilot_nidhi)" required>
+                </div>
+                <div class="input-wrapper" style="margin-bottom: 15px;">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" name="password" placeholder="Create Access Key" required>
+                </div>
+                <input type="hidden" name="role" value="Pilot">
+                
+                <button type="submit" class="login-btn">Register Account</button>
+                <a href="{{ url_for('home') }}" style="display:block; margin-top:15px; color:#00f2fe; text-decoration:none; font-size:0.8rem;">Back to Login</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WingIt | Flight Radar Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-body">
+
+    <div class="stars" id="stars"></div>
+
+    <div class="radar-container">
+        <div class="radar-line"></div>
+        <div class="radar-plane p1"><i class="fa-solid fa-plane"></i></div>
+        <div class="radar-plane p2"><i class="fa-solid fa-plane"></i></div>
+        <div class="radar-plane p3"><i class="fa-solid fa-plane"></i></div>
+        <div class="radar-plane p4"><i class="fa-solid fa-plane"></i></div>
+        <div class="radar-plane p5"><i class="fa-solid fa-plane"></i></div>
+        <div class="radar-plane p6"><i class="fa-solid fa-plane"></i></div>
+        <div class="radar-plane p7"><i class="fa-solid fa-plane"></i></div>
+        <div class="radar-plane p8"><i class="fa-solid fa-plane"></i></div>
+    </div>
+
+    <div class="swoop-layer">
+        <div class="hero-plane"><i class="fa-solid fa-plane"></i></div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-area">
+                <i class="fa-solid fa-plane-departure brand-icon"></i>
+                <h1>WingIt</h1>
+                <p>Global Layover Management</p>
+            </div>
+
+            <form action="/login" method="POST">
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" name="username" placeholder="ID" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" name="password" placeholder="Access Key" required>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">Initiate Takeoff</button>
+                
+                <p style="margin-top: 20px; font-size: 0.8rem; color: rgba(255,255,255,0.6);">
+                    New Pilot? <a href="{{ url_for('signup') }}" style="color: #00f2fe; text-decoration: none; font-weight: 600; letter-spacing: 1px;">Create Account</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 120; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 2.5 + 0.5;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.animationDelay = Math.random() * 4 + 's';
+            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+
+</body>
+</html>

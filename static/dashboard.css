@@ -1,0 +1,208 @@
+/* =========================================
+   HUD CORE & BACKGROUND
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+.dashboard-body {
+    height: 100vh;
+    background: #050a14;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    color: white;
+}
+
+/* RADAR PLANES (Keep these here so they show on dashboard too) */
+.radar-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
+.radar-plane { position: absolute; color: #00f2fe; filter: drop-shadow(0 0 8px #00f2fe); z-index: 2; }
+
+/* Re-include your @keyframes route1, route2 etc. here if you want planes moving */
+
+/* =========================================
+   HUD LAYOUT (The Command Center)
+   ========================================= */
+.hud-wrapper {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 25px;
+    width: 96vw;
+    height: 92vh;
+    z-index: 10;
+}
+
+/* SIDEBAR MODULE */
+.glass-nav {
+    background: rgba(0, 242, 254, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 242, 254, 0.15);
+    border-radius: 25px;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-brand {
+    color: #00f2fe;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 15px;
+    display: block;
+    transition: 0.3s;
+}
+
+.nav-item.active {
+    color: #00f2fe;
+    background: rgba(0, 242, 254, 0.1);
+    border-radius: 12px;
+    border-left: 4px solid #00f2fe;
+}
+
+/* MAIN MONITOR */
+.monitor {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* STATS AREA */
+.stats-header {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.stat-box label {
+    font-size: 0.7rem;
+    color: #00f2fe;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.stat-box .value {
+    font-size: 2.2rem;
+    font-weight: 600;
+}
+
+/* TABLE MODULE */
+.table-module {
+    background: rgba(10, 20, 40, 0.7);
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    border-radius: 25px;
+    padding: 30px;
+    flex-shrink: 0; /* CRITICAL: Prevents the box from squishing */
+    overflow: visible; /* CRITICAL: Stops cutting off the table rows */
+    position: relative;
+}
+
+.radar-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.radar-table th {
+    text-align: left;
+    color: #00f2fe;
+    font-size: 0.8rem;
+    padding: 20px 15px;
+    border-bottom: 1px solid rgba(0, 242, 254, 0.2);
+    text-transform: uppercase;
+}
+
+.radar-table td {
+    padding: 20px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.95rem;
+}
+
+.pulse-green {
+    color: #00ff88;
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid #00ff88;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+
+/* --- SCROLL BOX ACTIVATION --- */
+.scroll-box {
+    max-height: 250px; /* Forces the table to stay inside the box */
+    overflow-y: auto;  /* Turns on vertical scrolling */
+    padding-right: 10px;
+}
+
+/* Custom Sci-Fi Scrollbar (Mac default scrollbars are ugly!) */
+.scroll-box::-webkit-scrollbar {
+    width: 8px;
+}
+.scroll-box::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+}
+.scroll-box::-webkit-scrollbar-thumb {
+    background: rgba(0, 242, 254, 0.3);
+    border-radius: 10px;
+}
+.scroll-box::-webkit-scrollbar-thumb:hover {
+    background: #00f2fe;
+}
+
+/* --- DYNAMIC BADGES --- */
+.pulse-yellow {
+    color: #ffcc00;
+    background: rgba(255, 204, 0, 0.1);
+    border: 1px solid #ffcc00;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+
+/* --- SCROLL REPAIR --- */
+/* Let the whole monitor section scroll, not just the tables */
+/* MAIN MONITOR */
+.monitor {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    height: 100%; /* THIS IS THE MAGIC LINE: Locks it to the HUD height */
+    max-height: 92vh; /* Ensures it never goes off-screen */
+    overflow-y: auto; /* Activates the scrollbar */
+    padding-right: 15px;
+    padding-bottom: 50px; /* Gives you breathing room at the very bottom */
+}
+
+/* Remove the tight height from the table boxes */
+.scroll-box {
+    max-height: none; 
+    overflow-y: visible;
+}
+
+/* Sci-Fi Scrollbar for the Monitor */
+.monitor::-webkit-scrollbar { width: 8px; }
+.monitor::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); border-radius: 10px; }
+.monitor::-webkit-scrollbar-thumb { background: rgba(0, 242, 254, 0.3); border-radius: 10px; }
+.monitor::-webkit-scrollbar-thumb:hover { background: #00f2fe; }

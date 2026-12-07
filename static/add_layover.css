@@ -1,0 +1,108 @@
+/* =========================================
+   ADD LAYOVER FORM SPECIFICS
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+.dashboard-body {
+    height: 100vh;
+    background: #050a14;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    color: white;
+}
+
+/* BACKGROUND PLANES */
+.radar-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+.radar-plane { position: absolute; color: #00f2fe; filter: drop-shadow(0 0 8px #00f2fe); z-index: 2; }
+
+/* THE FORM CONTAINER */
+.form-wrapper {
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.glass-form-box {
+    background: rgba(10, 20, 40, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    padding: 40px;
+    border-radius: 25px;
+    width: 480px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+.form-header i { font-size: 2.5rem; color: #00f2fe; margin-bottom: 10px; }
+.form-header h2 { letter-spacing: 2px; color: #fff; margin-bottom: 5px; }
+.form-header p { color: rgba(255,255,255,0.5); font-size: 0.85rem; margin-bottom: 30px; }
+
+/* TWO-COLUMN GRID */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.input-group label {
+    font-size: 0.7rem;
+    color: #00f2fe;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    padding: 12px;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #00f2fe;
+    background: rgba(0, 242, 254, 0.05);
+}
+
+/* BUTTONS */
+.action-btn {
+    width: 100%;
+    padding: 15px;
+    background: #00f2fe;
+    color: #050a14;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action-btn:hover {
+    background: #fff;
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+}
+
+.cancel-link {
+    display: block;
+    margin-top: 20px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.cancel-link:hover { color: #fff; }
